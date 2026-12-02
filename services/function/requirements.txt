@@ -1,0 +1,4 @@
+functions-framework>=3.8,<4
+cloudevents>=1.11,<2
+pydantic>=2.10,<3
+google-cloud-firestore>=2.20,<3

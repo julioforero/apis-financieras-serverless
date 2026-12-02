@@ -1,0 +1,9 @@
+.git/
+.venv/
+.state/
+tests/
+docs/
+terraform/
+__pycache__/
+.pytest_cache/
+#!include:.gitignore

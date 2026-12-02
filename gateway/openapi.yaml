@@ -1,0 +1,62 @@
+swagger: '2.0'
+info:
+  title: academico-eventos-financieros
+  version: '1.0.0'
+schemes: [https]
+produces: [application/json]
+consumes: [application/json]
+x-google-backend:
+  address: ${BACKEND_URL}
+  jwt_audience: ${BACKEND_URL}
+  path_translation: APPEND_PATH_TO_ADDRESS
+  deadline: 30.0
+securityDefinitions:
+  api_key:
+    type: apiKey
+    name: x-api-key
+    in: header
+security:
+  - api_key: []
+paths:
+  /health:
+    get:
+      operationId: health
+      responses:
+        '200':
+          description: Servicio disponible
+  /eventos:
+    post:
+      operationId: registrarEvento
+      parameters:
+        - in: body
+          name: evento
+          required: true
+          schema:
+            $ref: '#/definitions/Evento'
+      responses:
+        '202':
+          description: Publicacion confirmada; no implica persistencia
+        '422':
+          description: Evento invalido
+        '503':
+          description: Publicacion no confirmada
+definitions:
+  Evento:
+    type: object
+    required: [event_id, tipo_evento, monto, moneda, fecha]
+    properties:
+      event_id:
+        type: string
+        format: uuid
+      tipo_evento:
+        type: string
+        enum: [TRANSACCION_REGISTRADA]
+      monto:
+        type: number
+        minimum: 0.01
+      moneda:
+        type: string
+        enum: [COP, USD, EUR]
+      fecha:
+        type: string
+        format: date-time

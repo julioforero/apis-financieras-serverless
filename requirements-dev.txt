@@ -1,0 +1,5 @@
+-r services/api/requirements.txt
+-r services/function/requirements.txt
+pytest>=8.3,<10
+httpx>=0.28,<1
+PyYAML>=6.0,<7
